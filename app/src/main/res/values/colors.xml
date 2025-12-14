@@ -8,11 +8,11 @@
 
     <!-- Backgrounds -->
     <color name="colorBackground">#FFFFFFFF</color>
-    <color name="colorSurface">#FFFFFFFF</color>
+    <color name="colorSurface">#E4E6EB </color>
 
     <!-- Text Colors -->
     <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorOnBackground">#000000</color>
+    <color name="colorOnBackground">#050505</color>
     <color name="colorOnSurface">#000000</color>
 
     <!-- Your original colors (kept safe) -->

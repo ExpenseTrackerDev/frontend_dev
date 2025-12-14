@@ -7,6 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ReportActivity"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true">
 
     <!-- Top Bar -->
@@ -66,7 +67,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipToPadding="false" />
+        android:paddingTop="8dp"
+        tools:listitem="@layout/item_transaction"/>
 
     <!-- Download Button -->
     <Button

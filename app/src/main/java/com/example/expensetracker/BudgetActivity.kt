@@ -3,23 +3,24 @@ package com.example.expensetracker
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.*
-import android.window.OnBackInvokedDispatcher
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import java.text.SimpleDateFormat
 import java.util.*
 
 class BudgetActivity : AppCompatActivity() {
 
-    private lateinit var budgetList: LinearLayout
+    private lateinit var budgetList: RecyclerView
     private lateinit var btnAddBudget: Button
     private lateinit var btnBack: ImageView
     private lateinit var tvCurrentBudget: TextView
     private lateinit var spinnerYear: Spinner
+    private lateinit var adapter: BudgetAdapter
 
     private val currentYear = Calendar.getInstance().get(Calendar.YEAR)
     private val currentMonth = Calendar.getInstance().get(Calendar.MONTH) + 1
@@ -31,7 +32,6 @@ class BudgetActivity : AppCompatActivity() {
     private var allBudgets = mutableListOf<BudgetResponse>()
     private var availableYears = mutableSetOf<Int>()
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_budget)
@@ -42,11 +42,25 @@ class BudgetActivity : AppCompatActivity() {
         btnBack = findViewById(R.id.back_btn)
         spinnerYear = findViewById(R.id.spinnerYear)
 
+        budgetList.layoutManager = LinearLayoutManager(this)
+        adapter = BudgetAdapter(emptyList()) { budget -> showEditBudgetDialog(
+            BudgetResponse(
+                month = budget.month,
+                year = budget.year,
+                budgetId = budget.budgetId,
+                amount = budget.amount,
+                usedAmount = budget.usedAmount,
+                percentUsed = budget.percentUsed,
+                editable = budget.editable,
+                overBudget = budget.overBudget
+            )
+        ) }
+        budgetList.adapter = adapter
+
         btnBack.setOnClickListener {
             startActivity(Intent(this, DashboardActivity::class.java))
             finish()
         }
-
 
         btnAddBudget.setOnClickListener { showAddBudgetDialog() }
 
@@ -59,11 +73,6 @@ class BudgetActivity : AppCompatActivity() {
         fetchAllBudgets()
     }
 
-
-
-    /** ------------------------------------------------------------
-     *  Fetch ALL budgets (not just one year) — main fix
-     *  ------------------------------------------------------------- */
     private fun fetchAllBudgets() {
         RetrofitClient.instance.getAllBudgets(userId)
             .enqueue(object : retrofit2.Callback<List<BudgetResponse>> {
@@ -78,12 +87,11 @@ class BudgetActivity : AppCompatActivity() {
 
                     allBudgets = response.body()!!.toMutableList()
 
-                    /** Build year list */
+                    // Build year list
                     availableYears.clear()
                     allBudgets.forEach { availableYears.add(it.year) }
                     availableYears.add(currentYear)
                     availableYears.add(currentYear + 1)
-
                     val yearsList = availableYears.sorted()
 
                     spinnerYear.adapter = ArrayAdapter(
@@ -92,25 +100,16 @@ class BudgetActivity : AppCompatActivity() {
                         yearsList
                     )
 
-                    /** Spinner listener */
                     spinnerYear.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                        override fun onItemSelected(
-                            parent: AdapterView<*>?,
-                            view: View?,
-                            position: Int,
-                            id: Long
-                        ) {
+                        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                             val selectedYear = yearsList[position]
                             updateUIForYear(selectedYear)
                         }
-
                         override fun onNothingSelected(parent: AdapterView<*>?) {}
                     }
 
-                    /** Show current year by default */
                     val currentIndex = yearsList.indexOf(currentYear)
                     spinnerYear.setSelection(if (currentIndex != -1) currentIndex else 0)
-
                     updateUIForYear(currentYear)
                 }
 
@@ -120,52 +119,60 @@ class BudgetActivity : AppCompatActivity() {
             })
     }
 
-    /** ------------------------------------------------------------
-     *  UI Update
-     *  ------------------------------------------------------------- */
     private fun updateUIForYear(year: Int) {
         val budgetsThisYear = allBudgets.filter { it.year == year }.sortedBy { it.month }
 
-        /** Current month’s budget card */
         val currentBudget = allBudgets.find { it.year == currentYear && it.month == currentMonth }
         tvCurrentBudget.text = "Tk.${currentBudget?.amount ?: 0}"
 
-        /** Create list */
-        budgetList.removeAllViews()
         if (budgetsThisYear.isEmpty()) {
-            val tvEmpty = TextView(this)
-            tvEmpty.text = "No budgets set for this year"
-            tvEmpty.textSize = 14f
-            budgetList.addView(tvEmpty)
+            adapter = BudgetAdapter(emptyList()) { budget ->
+                showEditBudgetDialog(
+                    BudgetResponse(
+                        month = budget.month,
+                        year = budget.year,
+                        budgetId = budget.budgetId, // non-nullable now
+                        amount = budget.amount,
+                        usedAmount = budget.usedAmount,
+                        percentUsed = budget.percentUsed,
+                        editable = budget.editable,
+                        overBudget = budget.overBudget
+                    )
+                )
+            }
+            budgetList.adapter = adapter
+            Toast.makeText(this, "No budgets set for this year", Toast.LENGTH_SHORT).show()
         } else {
-            budgetsThisYear.forEach { addBudgetItem(it) }
+            val items = budgetsThisYear.map { budget ->
+                BudgetItem(
+                    month = budget.month,
+                    year = budget.year,
+                    budgetId = budget.budgetId, // non-nullable
+                    amount = budget.amount,
+                    usedAmount = budget.usedAmount,
+                    percentUsed = budget.percentUsed,
+                    editable = budget.editable,
+                    overBudget = budget.overBudget
+                )
+            }
+            adapter = BudgetAdapter(items) { budget ->
+                showEditBudgetDialog(
+                    BudgetResponse(
+                        budgetId = budget.budgetId, // non-nullable
+                        month = budget.month,
+                        year = budget.year,
+                        amount = budget.amount,
+                        usedAmount = budget.usedAmount,
+                        percentUsed = budget.percentUsed,
+                        editable = budget.editable,
+                        overBudget = budget.overBudget
+                    )
+                )
+            }
+            budgetList.adapter = adapter
         }
     }
 
-    private fun addBudgetItem(budget: BudgetResponse) {
-        val view = layoutInflater.inflate(R.layout.budget_item, null)
-        val tvMonth = view.findViewById<TextView>(R.id.tvMonth)
-        val progressBar = view.findViewById<ProgressBar>(R.id.progressBudget)
-        val tvUsage = view.findViewById<TextView>(R.id.tvUsage)
-        val btnEdit = view.findViewById<Button>(R.id.btnEditBudgetItem)
-
-        val monthName = SimpleDateFormat("MMMM", Locale.getDefault())
-            .format(Calendar.getInstance().apply { set(Calendar.MONTH, budget.month - 1) }.time)
-
-        tvMonth.text = "$monthName ${budget.year}"
-        progressBar.progress = budget.percentUsed
-        tvUsage.text = "Used: ${budget.percentUsed}% of Tk.${budget.amount}" +
-                if (budget.overBudget > 0) " (Over by Tk.${budget.overBudget})" else ""
-
-        btnEdit.visibility = if (budget.editable) View.VISIBLE else View.GONE
-        btnEdit.setOnClickListener { showEditBudgetDialog(budget) }
-
-        budgetList.addView(view)
-    }
-
-    /** ------------------------------------------------------------
-     *  Add Budget Dialog
-     *  ------------------------------------------------------------- */
     private fun showAddBudgetDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_add_budget, null)
         val spinnerMonth = dialogView.findViewById<Spinner>(R.id.spinnerMonth)
@@ -196,7 +203,6 @@ class BudgetActivity : AppCompatActivity() {
             override fun onItemSelected(p0: AdapterView<*>?, p1: View?, pos: Int, id: Long) {
                 updateMonths(years[pos])
             }
-
             override fun onNothingSelected(p0: AdapterView<*>?) {}
         }
 
@@ -254,40 +260,26 @@ class BudgetActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-
-            // API call
             RetrofitClient.instance.editBudget(budget.budgetId, EditBudgetRequest(newAmount), userId)
                 .enqueue(object : retrofit2.Callback<BudgetResponse> {
-                    override fun onResponse(
-                        call: retrofit2.Call<BudgetResponse>,
-                        response: retrofit2.Response<BudgetResponse>
-                    ) {
+                    override fun onResponse(call: retrofit2.Call<BudgetResponse>, response: retrofit2.Response<BudgetResponse>) {
                         if (response.isSuccessful && response.body() != null) {
                             Toast.makeText(this@BudgetActivity, "Budget updated", Toast.LENGTH_SHORT).show()
-                            fetchAllBudgets()  // Refresh UI
+                            fetchAllBudgets()
                         } else {
-                            Toast.makeText(
-                                this@BudgetActivity,
-                                "Failed to update: ${response.message()}",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            Toast.makeText(this@BudgetActivity, "Failed to update: ${response.message()}", Toast.LENGTH_SHORT).show()
                         }
                     }
-
                     override fun onFailure(call: retrofit2.Call<BudgetResponse>, t: Throwable) {
                         Toast.makeText(this@BudgetActivity, "Error: ${t.message}", Toast.LENGTH_SHORT).show()
                     }
                 })
-            editBudgetApi(budget.budgetId, newAmount)
             dialog.dismiss()
         }
 
         dialog.show()
     }
 
-    /** ------------------------------------------------------------
-     *  API Calls
-     *  ------------------------------------------------------------- */
     private fun addBudgetApi(month: Int, year: Int, amount: Int) {
         RetrofitClient.instance.addBudget(AddBudgetRequest(month, year, amount), userId)
             .enqueue(object : retrofit2.Callback<BudgetResponse> {
@@ -299,36 +291,9 @@ class BudgetActivity : AppCompatActivity() {
                         Toast.makeText(this@BudgetActivity, "Failed: ${response.message()}", Toast.LENGTH_SHORT).show()
                     }
                 }
-
                 override fun onFailure(call: retrofit2.Call<BudgetResponse>, t: Throwable) {
                     Toast.makeText(this@BudgetActivity, "Error: ${t.message}", Toast.LENGTH_SHORT).show()
                 }
             })
     }
-
-    private fun editBudgetApi(budgetId: String, amount: Int) {
-        Log.d("BudgetActivity", "API call: budgetId=$budgetId, amount=$amount, userId=$userId")
-        RetrofitClient.instance.editBudget(budgetId, EditBudgetRequest(amount), userId)
-            .enqueue(object : retrofit2.Callback<BudgetResponse> {
-                override fun onResponse(
-                    call: retrofit2.Call<BudgetResponse>,
-                    response: retrofit2.Response<BudgetResponse>
-                ) {
-                    if (response.isSuccessful) {
-                        Toast.makeText(this@BudgetActivity, "Budget updated", Toast.LENGTH_SHORT).show()
-                        fetchAllBudgets()
-                    } else {
-                        Log.e("BudgetActivity", "Failed: ${response.code()} ${response.message()}")
-                        Toast.makeText(this@BudgetActivity, "Failed to update", Toast.LENGTH_SHORT).show()
-                    }
-                }
-
-                override fun onFailure(call: retrofit2.Call<BudgetResponse>, t: Throwable) {
-                    Toast.makeText(this@BudgetActivity, "Error: ${t.message}", Toast.LENGTH_SHORT).show()
-                }
-            })
-    }
-
-
-
 }

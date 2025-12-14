@@ -35,7 +35,7 @@ class SimpleLineChartView @JvmOverloads constructor(
     }
 
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.DKGRAY
+        color = Color.parseColor("#FF03DAC5")
         textSize = 30f
     }
 
