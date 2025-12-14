@@ -3,34 +3,39 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="20dp"
+    android:background="@color/colorBackground">
 
     <EditText
         android:id="@+id/etExpenseAmount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Amount"
-        android:inputType="numberDecimal" />
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground" />
 
     <EditText
         android:id="@+id/etExpenseCategory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Category" />
+        android:hint="Category"
+        android:textColor="@color/colorOnBackground" />
 
     <EditText
         android:id="@+id/etExpenseDate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Date (YYYY-MM-DD)"
+        android:clickable="true"
         android:focusable="false"
-        android:clickable="true" />
+        android:hint="Date (YYYY-MM-DD)"
+        android:textColor="@color/colorOnBackground" />
 
     <EditText
         android:id="@+id/etExpenseDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Description" />
+        android:hint="Description"
+        android:textColor="@color/colorOnBackground" />
 
     <Button
         android:id="@+id/btnSaveExpense"

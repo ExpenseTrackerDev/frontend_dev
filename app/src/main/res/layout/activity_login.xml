@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     tools:context=".loginActivity">
 
     <Button
@@ -70,7 +71,7 @@
         android:paddingTop="10dp"
         android:paddingRight="10dp"
         android:paddingBottom="10dp"
-        android:textColor="@color/black"
+        android:textColor="@color/colorOnSurface"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/password"
         app:layout_constraintEnd_toEndOf="parent"
@@ -91,7 +92,7 @@
         android:paddingTop="10dp"
         android:paddingRight="10dp"
         android:paddingBottom="10dp"
-        android:textColor="@color/black"
+        android:textColor="@color/colorOnSurface"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/forgetpass"
         app:layout_constraintEnd_toEndOf="@+id/username"
@@ -129,6 +130,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Don't have an account?"
+            android:textColor="@color/colorOnBackground"
             android:textSize="16sp" />
 
         <TextView

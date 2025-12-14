@@ -8,6 +8,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ExpenseActivity"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true">
 
     <!-- Toolbar -->
@@ -80,6 +81,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Search by Category"
+        android:textColor="@color/colorOnBackground"
         android:layout_margin="8dp"/>
 
     <!-- Filter by date range -->
@@ -95,6 +97,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="From Date"
+            android:textColor="@color/colorOnBackground"
             android:focusable="false"
             android:clickable="true"/>
 

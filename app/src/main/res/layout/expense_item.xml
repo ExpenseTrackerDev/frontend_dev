@@ -11,15 +11,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:padding="10dp"
+        android:background="@color/colorSurface">
 
         <TextView
             android:id="@+id/tvCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Category: Food"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:textColor="@color/colorOnSurface"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvAmount"
@@ -34,6 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Date: 2025-10-28"
+            android:textColor="@color/colorOnSurface"
             android:textSize="14sp" />
 
         <TextView
@@ -41,6 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Description: Lunch at office"
+            android:textColor="@color/colorOnSurface"
             android:textSize="14sp" />
 
         <!-- Edit and Delete Buttons -->

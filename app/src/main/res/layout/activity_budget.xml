@@ -6,6 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     tools:context=".BudgetActivity">
 
     <!-- Top Toolbar -->
@@ -89,6 +90,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Current Monthly Budget"
+                        android:textColor="@color/colorOnBackground"
                         android:textSize="14sp" />
 
                     <TextView
@@ -96,6 +98,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="$0"
+                        android:textColor="@color/colorOnBackground"
                         android:textSize="26sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -121,15 +124,18 @@
                 android:text="Budgets"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:paddingLeft="8dp"/>
+                android:paddingLeft="8dp"
+                android:textColor="@color/colorOnBackground"/>
 
             <!-- Budget List -->
-            <LinearLayout
+
+            <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/budgetList"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingTop="8dp"
+                tools:listitem="@layout/budget_item"/>
 
         </LinearLayout>
     </ScrollView>

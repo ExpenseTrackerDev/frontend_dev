@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     tools:context=".VerificationActivity">
 
     <RelativeLayout
@@ -50,6 +51,7 @@
         android:layout_marginEnd="16dp"
         android:text="We've sent a verification code to"
         android:textAlignment="center"
+        android:textColor="@color/colorOnBackground"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -60,15 +62,16 @@
         android:id="@+id/otp"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/shapetext"
         android:ems="10"
         android:inputType="text"
+        android:minHeight="48dp"
         android:paddingLeft="20dp"
         android:paddingTop="10dp"
         android:paddingRight="10dp"
         android:paddingBottom="10dp"
+        android:textColor="@color/colorOnSurface"
         app:layout_constraintEnd_toEndOf="@+id/textView11"
         app:layout_constraintStart_toStartOf="@+id/textView11"
         app:layout_constraintTop_toBottomOf="@+id/textView11" />
@@ -80,6 +83,7 @@
         android:layout_marginTop="8dp"
         android:text=""
         android:textAlignment="center"
+        android:textColor="@color/colorOnBackground"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="@+id/textView9"
         app:layout_constraintStart_toStartOf="@+id/textView9"
@@ -91,8 +95,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Enter OTP"
-        android:textSize="16sp"
         android:textAlignment="textStart"
+        android:textColor="@color/colorOnBackground"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="@+id/emailMasked"
         app:layout_constraintStart_toStartOf="@+id/emailMasked"
         app:layout_constraintTop_toBottomOf="@+id/emailMasked" />

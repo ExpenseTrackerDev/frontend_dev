@@ -7,12 +7,12 @@
     <color name="colorSecondary">#FF03DAC5</color>
 
     <!-- Dark Backgrounds -->
-    <color name="colorBackground">#121212</color>
-    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorBackground">#18191a </color>
+    <color name="colorSurface">#242526</color>
 
     <!-- Text Colors -->
     <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorOnBackground">#FFFFFF</color>
+    <color name="colorOnBackground">#e4e6eb</color>
     <color name="colorOnSurface">#FFFFFF</color>
 
     <!-- Keep your original colors (optional) -->

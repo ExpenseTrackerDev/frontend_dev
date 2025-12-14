@@ -88,7 +88,7 @@ data class ExpenseResponse(
 
 data class BudgetResponse(
     @SerializedName("_id")
-    val budgetId: String = "",
+    val budgetId: String?,
     val month: Int = 0,
     val year: Int = 0,
     val amount: Int = 0,
@@ -173,7 +173,7 @@ interface ApiService {
     // Edit Budget
     @POST("api/budget/edit/{budgetId}")
     fun editBudget(
-        @Path("budgetId") budgetId: String,
+        @Path("budgetId") budgetId: String?,
         @Body request: EditBudgetRequest,
         @Query("userId") userId: String
     ): Call<BudgetResponse>

@@ -49,9 +49,8 @@ class DashboardActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_dashboard)
-
-
         bindViews()
         setupToolbarAndNavigation()
         setupBottomButtons()
@@ -60,32 +59,41 @@ class DashboardActivity : AppCompatActivity() {
         setCurrentMonthYear()
         btnSelectMonth.setOnClickListener { showMonthYearPickerCustom() }
         loadDashboardData(selectedMonth, selectedYear)
+        val callback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finishAffinity()
+            }
+        }
+
+        onBackPressedDispatcher.addCallback(this, callback)
+
     }
 
     private fun logoutUser() {
-        // Clear all saved user data
+    // Clear all saved user data
         val prefs = getSharedPreferences("userPrefs", MODE_PRIVATE)
         prefs.edit().clear().apply()
 
-        // Go to LoginActivity and clear back stack
-        val intent = Intent(this, loginActivity::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        startActivity(intent)
-        finish()
-    }
+    // Go to LoginActivity and clear back stack
+     val intent = Intent(this, loginActivity::class.java)
+     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+     startActivity(intent)
+     finish()
+    //
+     }
     // Add these lifecycle overrides at class level
-    override fun onPause() {
-        super.onPause()
+     override fun onPause() {
+         super.onPause()
         // Start 5-minute timer when app goes to background
-        logoutHandler = Handler(mainLooper)
+         logoutHandler = Handler(mainLooper)
         logoutHandler?.postDelayed(logoutRunnable, 5 * 60 * 1000) // 5 minutes
-    }
-
+         }
     override fun onResume() {
         super.onResume()
         // Cancel auto-logout if user comes back before 5 minutes
         logoutHandler?.removeCallbacks(logoutRunnable)
     }
+
 
 
     private fun bindViews() {
@@ -117,22 +125,23 @@ class DashboardActivity : AppCompatActivity() {
             when (menuItem.itemId) {
                 R.id.nav_income ->{
                     startActivity(Intent(this, IncomeActivity::class.java))
-                    finish()}
+//                    finish()
+                }
                 R.id.nav_expense -> {
                     startActivity(Intent(this, ExpenseActivity::class.java))
-                    finish()
+//                    finish()
                 }
                 R.id.nav_budget -> {
                     startActivity(Intent(this, BudgetActivity::class.java))
-                    finish()
+//                    finish()
                 }
                 R.id.nav_reports -> {
                     startActivity(Intent(this, ReportActivity::class.java))
-                    finish()
+//                    finish()
                 }
                 R.id.nav_settings -> {
                     startActivity(Intent(this, settingsActivity::class.java))
-                    finish()
+//                    finish()
                 }
                 R.id.nav_logout -> logoutUser()
             }
@@ -142,22 +151,22 @@ class DashboardActivity : AppCompatActivity() {
 
         notificationIcon.setOnClickListener {
             startActivity(Intent(this, NotificationActivity::class.java))
-            finish()
+//            finish()
         }
     }
 
     private fun setupBottomButtons() {
         findViewById<Button>(R.id.btnBottomIncome).setOnClickListener {
             startActivity(Intent(this, IncomeActivity::class.java))
-            finish()
+//            finish()
         }
         findViewById<Button>(R.id.btnBottomExpense).setOnClickListener {
             startActivity(Intent(this, ExpenseActivity::class.java))
-            finish()
+//            finish()
         }
         findViewById<Button>(R.id.btnBottomBudget).setOnClickListener {
             startActivity(Intent(this, BudgetActivity::class.java))
-            finish()
+//            finish()
         }
     }
 
